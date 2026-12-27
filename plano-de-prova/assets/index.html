@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TITULO DA PAGINA</title>
+<meta name="claude:search" content="DESCRICAO DA PAGINA">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191815);--ink:light-dark(#191815,#f6f1e4);--sun:light-dark(#ffd23f,#3d3310);--red:light-dark(#d3321d,#ff7a5f);--redbg:light-dark(#d3321d,#b32a17);--soft:light-dark(#f6f3ea,#25231e);--line:light-dark(#d9d3c2,#454136);--bar:light-dark(#fff3c4,#5a4c1c);--dim:light-dark(#5a564b,#bdb6a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+.sun{background:var(--sun)}.soft{background:var(--soft)}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.08;margin:0 0 12px;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:20px;margin-top:26px}
+p{margin:0 0 12px;max-width:68ch}ul{margin:0 0 12px;padding-left:20px;max-width:68ch}li{margin:5px 0}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:end}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+nav{display:flex;gap:18px;overflow-x:auto;padding:4px 0;margin-top:14px}nav a{flex:none;color:var(--ink);font-weight:600;padding:10px 0}
+button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
+button.on,button.go{background:var(--redbg);border-color:var(--redbg);color:#fff}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#tabs{margin-bottom:24px}#tabs button{padding:6px 12px;line-height:1.2}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:36px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.ex{border-top:1px solid var(--line);padding:14px 0}.ex b{color:var(--red)}
+.ex .row{margin-top:8px}.ex button{padding:4px 14px}
+.m{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;padding:10px 0}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:top;border-top:1px solid var(--line);padding:12px 14px 12px 0}
+@media(max-width:600px){thead{display:none}tr{display:block;border-top:1px solid var(--line);padding:10px 0}td{display:block;border:0;padding:2px 0}td:first-child{font-weight:700}}
+.big{font:700 clamp(40px,8vw,68px)/1 "Familjen Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.card{font-size:clamp(20px,3.4vw,28px);min-height:110px;display:grid;align-content:center}
+.dim{color:var(--dim)}.fb{min-height:80px;margin-top:14px}
+#bars rect,#bars text{cursor:pointer}
+.katex{font-size:1.08em}code{white-space:pre-wrap;overflow-wrap:anywhere;font:.92em/1.5 ui-monospace,Menlo,monospace}
+</style></head><body>
+<header class="band sun"><div class="in">
+<div class="hero"><div>
+<h1 data-p="titulo"></h1>
+<p data-p="intro"></p>
+<p><strong id="prog"></strong></p>
+<button class="go" id="today">Abrir o dia de hoje</button>
+</div>
+<svg id="bars" viewBox="0 0 560 330" role="img" aria-label="Soma de Riemann: cada retângulo é um dia de estudo e se preenche com os exercícios feitos"></svg></div>
+<nav aria-label="Seções"><a href="#mapa">Mapa da prova</a><a href="#plano">Plano por dia</a><a href="#base">Check da base</a><a href="#jogo" data-p="jogoTitulo"></a><a href="#simulado">Simulados</a><a href="#rever">Para rever</a></nav>
+</div></header>
+
+<section class="band" id="mapa"><div class="in">
+<h2>O que a prova deve cobrar</h2>
+<p data-p="mapaIntro"></p>
+<table><thead><tr id="mh"></tr></thead><tbody id="map"></tbody></table>
+<div id="notas"></div>
+</div></section>
+
+<section class="band soft" id="plano"><div class="in">
+<h2>Plano por dia</h2>
+<p data-p="planoIntro"></p>
+<div class="row" id="tabs" role="group" aria-label="Escolher dia"></div>
+<div id="day"></div></div></section>
+
+<section class="band" id="base"><div class="in">
+<h2>Check da base</h2>
+<p data-p="baseIntro"></p>
+<div id="bq"></div></div></section>
+
+<section class="band sun" id="jogo"><div class="in">
+<h2 data-p="jogoTitulo"></h2>
+<p data-p="jogoIntro"></p>
+<div id="gm"></div></div></section>
+
+<section class="band" id="simulado"><div class="in">
+<h2>Simulados</h2>
+<p data-p="simIntro"></p>
+<div class="row"><span class="big" id="clock"></span><button class="go" id="start">Começar</button><button id="stop">Zerar</button></div>
+<div id="sims"></div></div></section>
+
+<section class="band soft" id="rever"><div class="in">
+<h2>Para rever</h2>
+<p>O que você marcou como “Rever” cai aqui. Refaça no dia seguinte, do zero, sem olhar.</p>
+<div id="rv"></div></div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="dados.js"></script>
+<script>{
+const P=window.PLANO,$=i=>document.getElementById(i);
+const esc=c=>c.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const T=s=>String(s).split(/(`[^`]+`)/).map(p=>p[0]=='`'&&p.length>1?'<code>'+esc(p.slice(1,-1))+'</code>':p.replace(/\$([^$]+)\$/g,(_,m)=>window.katex?katex.renderToString((/\\int|\\frac|\\lim|\\sum/.test(m)?'\\displaystyle ':'')+m,{throwOnError:false}):m)).join('');
+document.querySelectorAll('[data-p]').forEach(e=>e.innerHTML=T(P[e.dataset.p]||''));
+let S={d:{},b:{},best:0,end:0};try{S={...S,...JSON.parse(localStorage.getItem('plano-'+P.id)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem('plano-'+P.id,JSON.stringify(S))}catch(e){}};
+
+$('mh').innerHTML=P.mapa.colunas.map(c=>`<th>${c}</th>`).join('');
+$('map').innerHTML=P.mapa.linhas.map(r=>`<tr>${r.map(c=>`<td>${T(c)}</td>`).join('')}</tr>`).join('');
+$('notas').innerHTML=(P.mapa.notas||[]).map(n=>`<h3>${n[0]}</h3><p>${T(n[1])}</p>`).join('');
+const DS=['dom','seg','ter','qua','qui','sex','sáb'],iso=n=>n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+const D=P.dias.map(d=>{const [y,m,a]=d.data.split('-');return{...d,k:a+'/'+m,w:DS[new Date(+y,m-1,+a).getDay()],x:d.x||[],th:d.ideia,b:d.blocos,t:d.titulo,m:d.meta}});
+const B=P.base,O=P.jogo.opcoes,G=P.jogo.itens,M=P.simulados,SEC=(P.minutos||90)*60;
+const all=D.flatMap(d=>d.x),st=r=>S.d[r],cur0=()=>{const h=iso(new Date),i=D.findIndex(d=>d.data>=h);return i<0?D.length-1:i};
+let cur=cur0();
+const exH=x=>`<div class="ex"><div class="m"><b>${x[0]}</b>&ensp;${T(x[1])}</div><details><summary>Dica</summary><div class="m">${T(x[2])}</div></details><details><summary>Resposta</summary><div class="m">${T(x[3])}</div></details><div class="row"><button data-r="${x[0]}" data-v="ok" class="${st(x[0])=='ok'?'on':''}" aria-pressed="${st(x[0])=='ok'}">Acertei</button><button data-r="${x[0]}" data-v="re" class="${st(x[0])=='re'?'on':''}" aria-pressed="${st(x[0])=='re'}">Rever</button></div></div>`;
+const frac=i=>D[i].x.length?D[i].x.filter(x=>st(x[0])).length/D[i].x.length:D[i].simulado?(S.sim||0)/M.length:Object.keys(S.b).length/B.length;
+
+function hero(){const n8=8/D.length,f=v=>{const x=v*n8;return 70+165*Math.exp(-(((x-3.4)/2.6)**2))+x*9},W=528/D.length,H=290;let s='';
+D.forEach((d,i)=>{const h=f(i+.5),y=H-h,p=frac(i),x=16+i*W;s+=`<g data-i="${i}"><rect x="${x}" y="${y}" width="${W}" height="${h}" fill="var(--bar)" stroke="var(--ink)" stroke-width="${i==cur?4:1.5}"/><rect x="${x}" y="${H-h*p}" width="${W}" height="${h*p}" fill="var(--redbg)"/><text x="${x+W/2}" y="${H+24}" text-anchor="middle" font-size="${D.length>9?12:16}" font-weight="${i==cur?700:400}" fill="var(--ink)">${d.k}</text></g>`});
+let c='';for(let x=0;x<=D.length+.01;x+=.1)c+=(x?'L':'M')+(16+x*W).toFixed(1)+' '+(H-f(x)).toFixed(1);
+$('bars').innerHTML=s+`<path d="${c}" fill="none" stroke="var(--ink)" stroke-width="4"/><path d="M6 ${H}H552" stroke="var(--ink)" stroke-width="2.5"/>`;
+const n=all.filter(x=>st(x[0])).length;$('prog').textContent=n?`${n} de ${all.length} exercícios feitos. Cada retângulo é um dia; preencha a área.`:`Cada retângulo é um dia. Faça os exercícios (${all.length} no total) para preencher a área.`}
+function day(){const d=D[cur];$('tabs').innerHTML=D.map((e,i)=>`<button data-i="${i}" class="${i==cur?'on':''}" aria-pressed="${i==cur}">${e.w} ${e.k}</button>`).join('');
+$('day').innerHTML=`<div class="cols"><div><h2>${d.t}</h2><p>${d.m}</p><h3>Blocos</h3><ul>${d.b.map(x=>`<li>${x}</li>`).join('')}</ul><h3>A ideia</h3><ul>${d.th.map(x=>`<li>${T(x)}</li>`).join('')}</ul></div><div>${d.x.length?`<h3 style="margin-top:0">Exercícios</h3>`+d.x.map(exH).join(''):`<h3 style="margin-top:0">Hoje é nestas seções</h3><p><a href="${d.simulado?'#simulado':'#base'}" style="color:var(--red)">${d.simulado?'Ir para os simulados':'Ir para o check da base'}</a></p><p><a href="${d.simulado?'#rever':'#jogo'}" style="color:var(--red)">${d.simulado?'Ir para a lista de revisão':'Ir para o jogo'}</a></p>`}</div></div>`}
+function rev(){const l=all.filter(x=>st(x[0])=='re');$('rv').innerHTML=l.length?l.map(exH).join(''):'<p class="dim">Nada por aqui ainda. Marque “Rever” em qualquer exercício do plano.</p>'}
+const go=i=>{cur=i;hero();day();$('plano').scrollIntoView()};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;hero();day()}};
+$('bars').onclick=e=>{const g=e.target.closest('g');if(g)go(+g.dataset.i)};
+$('today').onclick=()=>go(cur0());
+document.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=b.dataset.r,v=b.dataset.v;if(S.d[r]==v)delete S.d[r];else S.d[r]=v;save();
+document.querySelectorAll('[data-r]').forEach(q=>{if(q.dataset.r==r){const o=S.d[r]==q.dataset.v;q.className=o?'on':'';q.setAttribute('aria-pressed',o)}});hero();if(!b.closest('#rv'))rev()});
+
+let bi=0,bo=0;function base(){const n=Object.keys(S.b).length;if(bi>=B.length||(!bo&&n>=B.length)){const g={};B.forEach((q,i)=>{(g[q[0]]??=[0,0])[1]++;if(S.b[i])g[q[0]][0]++});const w=Object.entries(g).filter(([,v])=>v[0]<v[1]);
+$('bq').innerHTML=`<table><tbody>${Object.entries(g).map(([k,v])=>`<tr><td>${k}</td><td>${v[0]} de ${v[1]}</td></tr>`).join('')}</tbody></table><p style="margin-top:14px">${w.length?'Revise primeiro: '+w.sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(x=>x[0].toLowerCase()).join(', ')+'.':'Base em dia. Vá direto aos exercícios.'}</p><button id="bre">Refazer o check</button>`;$('bre').onclick=()=>{S.b={};bi=0;bo=1;save();base();hero()};return}
+const q=B[bi];$('bq').innerHTML=`<p class="dim">${bi+1} de ${B.length} · ${q[0]}</p><div class="card m"><div>${T(q[1])}</div></div><div id="ba"><button class="go" id="bs">Ver resposta</button></div>`;
+$('bs').onclick=()=>{$('ba').innerHTML=`<p class="m">${T(q[2])}</p><div class="row"><button class="go" id="b1">Sabia</button><button id="b0">Não sabia</button></div>`;const a=v=>{S.b[bi]=v;bi++;bo=1;save();base();hero()};$('b1').onclick=()=>a(1);$('b0').onclick=()=>a(0)}}
+
+let gq=[],gi=0,gs=0;function start(){gq=[...G];for(let i=gq.length-1;i;i--){const j=Math.random()*(i+1)|0;[gq[i],gq[j]]=[gq[j],gq[i]]}gq.length=Math.min(10,gq.length);gi=gs=0;game()}
+function game(){if(gi>=gq.length){S.best=Math.max(S.best,gs);save();$('gm').innerHTML=`<div class="big">${gs} de ${gq.length}</div><p>Seu recorde: ${S.best}.</p><button class="go" id="ga">Outra rodada</button>`;$('ga').onclick=start;return}
+const q=gq[gi];$('gm').innerHTML=`<p>${gi+1} de ${gq.length} · ${gs} certas${S.best?` · recorde ${S.best}`:''}</p><div class="card m"><div>${T(q[0])}</div></div><div class="row" id="go">${O.map((o,i)=>`<button data-o="${i}">${o}</button>`).join('')}</div><div class="fb" id="gf" aria-live="polite"></div>`;
+$('go').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=+b.dataset.o==q[1];if(ok)gs++;$('go').querySelectorAll('button').forEach((k,i)=>{k.disabled=true;if(i==q[1])k.className='on'});$('gf').innerHTML=`<p><strong>${ok?'Isso.':'Era: '+O[q[1]]+'.'}</strong> ${T(q[2])}</p><button id="gn">Próxima</button>`;$('gn').onclick=()=>{gi++;game()};$('gn').focus()}}
+
+$('sims').innerHTML=M.map((m,i)=>`<h3>${m[0]}</h3><p>${m[1]}</p>${m[2].map(q=>`<div class="ex"><div class="m"><b>${q[0]}</b>&ensp;${T(q[1])}</div><details><summary>Resolução</summary><div class="m">${T(q[2])}</div></details></div>`).join('')}<button data-s="${i+1}">Terminei este simulado</button>`).join('');
+const sb=()=>document.querySelectorAll('[data-s]').forEach(b=>{const o=(S.sim||0)>=+b.dataset.s;b.className=o?'on':'';b.setAttribute('aria-pressed',o)});
+$('sims').onclick=e=>{const b=e.target.closest('[data-s]');if(b){const n=+b.dataset.s;S.sim=(S.sim||0)>=n?n-1:n;save();sb();hero()}};
+const tick=()=>{const l=S.end?Math.max(0,Math.ceil((S.end-Date.now())/1000)):SEC;$('clock').textContent=S.end&&!l?'Tempo!':String(l/60|0).padStart(2,'0')+':'+String(l%60).padStart(2,'0');$('start').hidden=!!S.end};
+$('start').onclick=()=>{S.end=Date.now()+SEC*1000;save();tick()};$('stop').onclick=()=>{S.end=0;save();tick()};setInterval(tick,500);
+bi=B.findIndex((_,i)=>!(i in S.b));if(bi<0)bi=B.length;
+hero();day();rev();base();start();sb();tick();
+}</script></body></html>
